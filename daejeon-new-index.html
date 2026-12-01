@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="2027 서울 세계청년대회(WYD) 기간에 대전교구를 찾는 청년 순례자를 위한 성지 안내 · Pilgrim guide to the shrines of the Diocese of Daejeon">
+<title>대전교구 성지 길잡이 · Daejeon Pilgrim Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#1d1416,#f2eced);--mut:light-dark(#6b5d60,#b3a7aa);--red:light-dark(#a8102c,#ff6b81);--redf:light-dark(#a8102c,#5c0a19);--sea:light-dark(#0b4f8a,#7cb6ee);--gold:light-dark(#c98a00,#f0bd3a);--line:light-dark(#eadfe1,#2f282b);--card:light-dark(#fbf7f7,#1b171a);--ph:light-dark(#efe6e8,#241e21)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+h3{font-size:21px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.lead{color:var(--mut);margin:10px 0 0;max-width:60ch}
+.langbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(5vw,16px,env(safe-area-inset-right,0px)) 6px max(5vw,16px,env(safe-area-inset-left,0px));padding-top:calc(6px + env(safe-area-inset-top,0px))}
+.langbar .wrap{display:flex;align-items:center;gap:8px}
+.globe{font-size:18px}
+.seg{display:flex;gap:2px;overflow-x:auto}
+.seg button{min-width:44px;padding:6px 10px;font-weight:700}
+.maptip{margin-top:6px;font-size:13px;color:var(--mut);border-radius:8px;padding:8px 10px;border:1px dashed var(--line)}
+.seg button,.chips button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--red);color:#fff}
+.route{background:var(--redf);color:#fff}
+.route .lead{color:#f6d9de}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px}
+.route .chips button{color:#fff;border:1px solid #ffffff55}
+.route .chips button[aria-pressed=true]{background:#fff;color:#a8102c}
+.line{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative;padding-top:8px}
+.line::before{content:"";position:absolute;left:6%;right:6%;top:30px;height:8px;background:#f0bd3a;border-radius:4px}
+.stop{position:relative;text-align:center;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:0 4px}
+.dot{display:block;width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:#fff;border:6px solid #f0bd3a;color:#a8102c;font:700 18px/40px "Gowun Batang",serif}
+.stop.home .dot{background:#f0bd3a;color:#5c0a19}
+.stop b{display:block;font-size:16px;line-height:1.3}
+.stop small{display:block;color:#f6d9de;font-size:13px}
+.note{margin-top:18px;font-size:15px;color:#f6d9de}
+#detail{border-bottom:1px solid var(--line);scroll-margin-top:calc(58px + env(safe-area-inset-top,0px))}
+.thumbs .nophoto{font-size:0}
+.det{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.det p{margin:.4em 0 1em}
+.gal{margin:0 0 18px}
+.main{position:relative;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:var(--ph)}
+.main img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs{display:flex;gap:8px;margin-top:8px}
+.thumbs button{flex:1;max-width:120px;aspect-ratio:3/2;border-radius:8px;overflow:hidden;padding:0;border:3px solid transparent;cursor:pointer;background:var(--ph)}
+.thumbs button[aria-pressed=true]{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.credit{font-size:13px;color:var(--mut);margin-top:6px}
+.credit a{color:var(--mut)}
+.nophoto{display:grid;place-items:center;height:100%;color:var(--mut);font-size:15px}
+.meta{display:grid;gap:14px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.meta dl{margin:0;display:grid;gap:12px}
+.meta dt{font-size:13px;color:var(--mut)}
+.meta dd{margin:0}
+.mass{margin:0;padding:0;list-style:none}
+.mass li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:4px 0}
+.mass b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tel{font-size:18px;font-weight:700;color:var(--sea);text-decoration:none;white-space:nowrap}
+.small{font-size:13px;color:var(--mut)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:inherit;font-size:15px;background:var(--bg);cursor:pointer}
+.btn.big{width:100%;justify-content:center;min-height:56px;font-size:17px}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.btn.stamp[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1d1416;font-weight:700}
+.mini{width:100%;height:auto;display:block;background:light-dark(#eef4fa,#16202b);border-radius:10px}
+.mini text{font:13px "Noto Sans KR",sans-serif;fill:var(--ink);paint-order:stroke;stroke:light-dark(#eef4fa,#16202b);stroke-width:4px}
+.tag{display:inline-block;font-size:13px;color:var(--sea);border:1px solid currentColor;border-radius:999px;padding:1px 10px;margin:0 6px 6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;cursor:pointer;display:grid;position:relative;overflow:hidden}
+.card:hover{border-color:var(--red)}
+.cov{aspect-ratio:16/9;background:var(--ph)}
+.cov img{width:100%;height:100%;object-fit:cover;display:block}
+.cb{padding:14px 18px 16px;display:grid;gap:4px}
+.card .reg{font-size:13px;color:var(--mut)}
+.card p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+.seal{position:absolute;top:10px;right:10px;width:50px;height:50px;border-radius:50%;border:3px double var(--gold);background:var(--bg);color:var(--gold);font:700 11px/44px "Noto Sans KR";text-align:center;transform:rotate(-12deg)}
+.count{color:var(--mut);font-size:15px}
+.host{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px)}
+.host ul{padding-left:1.1em;margin:0}
+.host li{margin-bottom:8px}
+table{border-collapse:collapse;width:100%}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap}
+td:last-child{color:var(--mut)}
+.prayer{background:var(--card);border-left:4px solid var(--red);padding:14px 18px;border-radius:0 12px 12px 0;font-family:"Gowun Batang",serif;font-size:18px}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:0 0 8px}
+@media(max-width:700px){.det{grid-template-columns:1fr}.line{grid-auto-flow:row;grid-auto-columns:auto;gap:14px}.line::before{left:24px;right:auto;top:20px;bottom:20px;width:8px;height:auto}.stop{display:grid;grid-template-columns:52px 1fr;column-gap:14px;text-align:left;align-items:center}.dot{margin:0;grid-row:span 2}}
+</style>
+</head>
+<body>
+<nav class="langbar"><div class="wrap"><span class="globe" aria-hidden="true">🌐</span><div class="seg" id="langs" role="group" aria-label="Language"></div></div></nav>
+<header class="band"><div class="wrap">
+  <h1 id="t-title"></h1><p class="lead" id="t-lead"></p>
+</div></header>
+
+<section class="band route"><div class="wrap">
+  <h2 id="t-course"></h2>
+  <div class="chips" id="courses"></div>
+  <p class="lead" id="cdesc"></p>
+  <div class="line" id="line"></div>
+  <p class="note" id="t-note"></p>
+</div></section>
+
+<section class="band" id="detail"><div class="wrap det" id="det"></div></section>
+
+<section class="band"><div class="wrap">
+  <div class="top"><h2 id="t-all"></h2><span class="count" id="count"></span></div>
+  <div class="chips" id="regions"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap host">
+  <div><h2 id="t-host"></h2><ul id="hostlist"></ul></div>
+  <div><h2 id="t-words"></h2><div style="overflow-x:auto"><table id="words"></table></div></div>
+  <div><h2 id="t-pray"></h2><p class="prayer" id="prayer"></p><p class="count" id="t-praynote"></p></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p id="t-foot"></p><p id="t-photos"></p></div></footer>
+
+<script>
+{
+const HOME={lat:36.362,lng:127.346};
+const LANGS=[["ko","한국어","KO"],["en","English","EN"],["es","Español","ES"],["fr","Français","FR"],["it","Italiano","IT"],["pt","Português","PT"]];
+const PH={"solmoe": [["Korea Shrine of Somoe 10 (14208921723).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Shrine_of_Somoe_10_(14208921723).jpg"], ["Korea Shrine of Somoe 05 (14002139740).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Shrine_of_Somoe_05_(14002139740).jpg"], ["Korea Pope Francis Solmoe Shrine 05 (14924913262).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Pope_Francis_Solmoe_Shrine_05_(14924913262).jpg"]], "hapdeok": [["Korea Hapdeok Catholic Church 01 (14217783204).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Hapdeok_Catholic_Church_01_(14217783204).jpg"], ["Korea Hapdeok Catholic Church 05 (14194813706).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Hapdeok_Catholic_Church_05_(14194813706).jpg"], ["Korea Hapdeok Catholic Church 12 (14031391627).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Hapdeok_Catholic_Church_12_(14031391627).jpg"]], "sinri": [["Korea Shrine of Sinri 01 (14031372427).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Shrine_of_Sinri_01_(14031372427).jpg"], ["Korea Shrine of Sinri 09 (14031293488).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Shrine_of_Sinri_09_(14031293488).jpg"], ["Korea Shrine of Sinri 02 (14031338860).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Shrine_of_Sinri_02_(14031338860).jpg"]], "yeosaul": [["Korea Yeosaul Holy Place 01 (14202917766).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Yeosaul_Holy_Place_01_(14202917766).jpg"], ["Korea Yeosaul Holy Place 03 (14039402178).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Yeosaul_Holy_Place_03_(14039402178).jpg"], ["Korea Yeosaul Holy Place 05 (14222750051).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Yeosaul_Holy_Place_05_(14222750051).jpg"]], "haemi": [["Korea Haemi Martyrdom Holy Ground 01 (14031335149).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Haemi_Martyrdom_Holy_Ground_01_(14031335149).jpg"], ["Korea Pope Francis Haemi Martyrdom Holy Ground 04.jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Pope_Francis_Haemi_Martyrdom_Holy_Ground_04.jpg"], ["Korea Haemi Martyrdom Holy Ground 06 (14194838996).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Haemi_Martyrdom_Holy_Ground_06_(14194838996).jpg"]], "hongju": [["Korea Hongju Sacred Grounds 01 (14225851034).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Hongju_Sacred_Grounds_01_(14225851034).jpg"], ["Korea Hongju Sacred Grounds 02 (14039489957).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Hongju_Sacred_Grounds_02_(14039489957).jpg"]], "gongseri": [["20190729 Gongseri Roman Catholic Church 001 by Jjw.jpg", "Jjw", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20190729_Gongseri_Roman_Catholic_Church_001_by_Jjw.jpg"], ["공세리 성지 성당 가을.jpg", "Mingooo", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EC%84%B8%EB%A6%AC_%EC%84%B1%EC%A7%80_%EC%84%B1%EB%8B%B9_%EA%B0%80%EC%9D%84.jpg"], ["삼십 이 위 순교자 현양비.jpg", "Mingooo", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%EC%82%BC%EC%8B%AD_%EC%9D%B4_%EC%9C%84_%EC%88%9C%EA%B5%90%EC%9E%90_%ED%98%84%EC%96%91%EB%B9%84.jpg"]]};
+// id, lat, lng, region, tel, mass rows, website
+const S=[
+["solmoe",36.862,126.800,"dangjin","041-362-5021",[["daily","07:00 · 11:00"]],""],
+["hapdeok",36.791,126.786,"dangjin","041-363-1061",[["call"]],""],
+["sinri",36.836,126.760,"dangjin","",[["unknown"]],""],
+["yeosaul",36.716,126.826,"yesan","",[["unknown"]],""],
+["haemi",36.713,126.551,"seosan","041-688-3183",[["daily","11:00"]],"http://www.haemi.or.kr"],
+["hongju",36.601,126.661,"hongseong","",[["unknown"]],""],
+["galmaemot",36.413,126.502,"boryeong","041-932-1311",[["book"]],"http://www.galmaemot.or.kr"],
+["darakgol",36.432,126.752,"cheongyang","041-943-8123",[["monClosed"],["call"]],"http://www.daracgol.or.kr"],
+["hwangsae",36.459,127.122,"gongju","041-854-6321",[["mon","09:30"],["tueSun","11:00"]],""],
+["surichigol",36.474,126.940,"gongju","",[["unknown"]],""],
+["gongseri",36.883,126.912,"asan","041-533-8181",[["tueSat","11:00"],["sun","06:00 · 09:30 · 11:30"],["monClosed"]],""],
+["seonggeosan",36.851,127.205,"cheonan","",[["unknown"]],""],
+["jinsan",36.150,127.344,"geumsan","",[["unknown"]],""]
+].map(a=>({id:a[0],lat:a[1],lng:a[2],r:a[3],tel:a[4],mass:a[5],web:a[6]}));
+const KONAME={solmoe:"솔뫼성지",hapdeok:"합덕성당",sinri:"신리성지",yeosaul:"여사울성지",haemi:"해미국제성지",hongju:"홍주순교성지",galmaemot:"갈매못순교성지",darakgol:"다락골성지",hwangsae:"황새바위성지",surichigol:"수리치골성지",gongseri:"공세리성당",seonggeosan:"성거산성지",jinsan:"진산성지"};
+const REG={dangjin:["당진시","Dangjin"],yesan:["예산군","Yesan"],seosan:["서산시","Seosan"],hongseong:["홍성군","Hongseong"],boryeong:["보령시","Boryeong"],cheongyang:["청양군","Cheongyang"],gongju:["공주시","Gongju"],asan:["아산시","Asan"],cheonan:["천안시","Cheonan"],geumsan:["금산군","Geumsan"]};
+const COURSES={naepo:["solmoe","hapdeok","sinri"],sea:["haemi","hongju","galmaemot"],near:["jinsan","hwangsae","surichigol"]};
+
+// text per language: shrine = [name, subtitle, description, tags]
+const TX={
+ko:{
+ui:{nmap:"네이버 지도",navnote:"네이버 지도: 성지가 열리면 길찾기 → 안내 시작을 누르세요. 카카오맵: 출발지가 비어 있으면 '내 위치'를 고르세요.",title:"대전교구 성지 길잡이",lead:"2027 서울 세계청년대회(WYD) 교구 행사 기간에 대전교구를 찾는 청년 순례자를 위한 안내서입니다. 하루 코스를 고르고, 다녀온 성지에는 도장을 찍어 보세요.",course:"하루 순례 코스",note:"거리는 궁동성당 기준 직선거리(약)입니다. 실제 이동은 더 걸려요.",all:"대전교구의 성지",host:"홈스테이 가정을 위한 메모",words:"함께 쓰는 한국어",pray:"순례자의 기도",praynote:"순례 중에 함께 바칠 수 있도록 쓴 짧은 기도입니다.",foot:"성지 소개와 방문 정보는 공개된 안내 자료를 바탕으로 정리했습니다. 미사 시간은 바뀔 수 있으니 방문 전에 꼭 전화로 확인하세요.",photos:"사진: Wikimedia Commons (Korea.net/KOCIS, Jjw, Mingooo), CC BY-SA. 사진마다 출처를 표시했습니다.",home:"궁동성당",start:"출발",km:"약 {k}km",dist:"궁동성당에서",visit:"방문 정보",massL:"미사",telL:"전화",web:"홈페이지",infonote:"방문 전 전화로 꼭 확인하세요.",go:"가는 길",mapnote:"점 위치는 대략적인 위치입니다. 길찾기는 지금 있는 곳에서 출발해요.",car:"자동차로 가기",bus:"대중교통으로 가기",carnote:"출발지가 비어 있으면 '내 위치'를 고르세요.",kdir:"카카오맵",gmap:"Google 지도",map:"네이버 지도에서 보기",stamp:"도장 찍기",stamped:"다녀왔어요",allr:"전체",count:"{n}곳 중 {v}곳 다녀옴",seal:"순례",photoBy:"사진",nophoto:"사진 준비 중"},
+days:{daily:"매일",mon:"월요일",tueSat:"화–토",tueSun:"화–일",sun:"주일",monClosed:"월요일 휴무",book:"순례 미사는 사무실에 미리 예약",call:"미사 시간은 전화로 확인",unknown:"연락처 확인 중"},
+courses:{naepo:["내포, 신앙의 못자리","김대건 신부의 탄생지와 내포의 성당들. 처음 온 청년에게 가장 먼저 권하는 코스입니다."],sea:["순교의 바다","해미 국제성지에서 서해 갈매못까지, 순교자들의 길을 따라갑니다."],near:["가까운 반나절","대전에서 가까운 성지들. 도착 첫날이나 일정이 짧을 때 좋습니다."]},
+hostl:["도착 첫날은 가까운 반나절 코스로 시차 적응을 돕고, 둘째 날 내포 코스를 권합니다.","성지마다 미사 시간과 단체 순례 예약 방법이 다르니 미리 전화로 확인하세요.","성지 안에서는 조용히, 성당 안 사진 촬영은 안내에 따릅니다.","여름 순례는 물, 모자, 우산을 챙기고 그늘에서 자주 쉬어 주세요.","식사 전 기도, 한국 가정의 신발 벗는 문화 등을 첫날 함께 나눠 보세요."],
+words:["안녕하세요","감사합니다","맛있어요","평화를 빕니다","아멘","괜찮아요?","잘 자요"],
+prayer:"주님, 이 땅에서 목숨을 바쳐 믿음을 지킨 순교자들의 길을 걷습니다. 서로 다른 나라에서 온 저희가 한 식탁에 앉아 한 가족이 되게 하시고, 저희도 일상 속에서 기쁘게 주님을 증언하게 하소서. 아멘.",
+s:{
+solmoe:["솔뫼성지","성 김대건 안드레아 신부의 탄생지","한국인 첫 사제 성 김대건 안드레아 신부(1821–1846)가 태어난 곳입니다. 증조부부터 4대에 걸쳐 순교자를 낸 신앙의 가문이 살던 '소나무 숲 언덕'이라는 뜻의 마을입니다. 2014년 아시아 청년대회 때 프란치스코 교황이 이곳에서 아시아 청년들을 만났습니다. 생가와 기념관, 넓은 야외 제대가 있습니다.",["김대건 신부","2014 교황 방문"]],
+hapdeok:["합덕성당","내포 신앙의 중심이 된 붉은 벽돌 성당","1890년 양촌에서 시작한 본당이 이곳으로 옮겨 왔고, 지금의 쌍탑 벽돌 성당은 1929년에 지어졌습니다. 신앙의 못자리였던 내포 지역의 대표 성당으로, 솔뫼·신리와 함께 둘러보기 좋습니다.",["역사 성당","내포"]],
+sinri:["신리성지","다블뤼 주교가 머물던 조선 교회의 거점","성 다블뤼 안토니오 주교가 머물며 한국 순교자들의 기록을 모으던 곳으로, 박해 시대 조선 교회의 중요한 거점이었습니다. 성 손자선 토마스의 고향이기도 합니다. 들판 위에 놓인 순교미술관과 성당이 아름답습니다.",["다블뤼 주교","병인박해"]],
+yeosaul:["여사울성지","'내포의 사도' 이존창의 고향","내포 지역에 복음을 전한 복자 이존창 루도비코 곤자가의 고향입니다. 그의 전교로 내포는 한국 천주교의 못자리가 되었습니다.",["복자 이존창","내포"]],
+haemi:["해미국제성지","이름 없는 순교자들의 땅, 교황청 지정 국제성지","박해 때 해미읍성으로 끌려온 수많은 신자가 이곳에서 처형되었고, 대부분 이름조차 남지 않았습니다. 순교자들이 '예수 마리아'를 부르며 죽어 간 것을 마을 사람들이 '여숫골'이라 기억했습니다. 2014년 아시아 청년대회 폐막미사가 열렸고, 2020년 교황청 국제성지로 지정되었습니다.",["국제성지","2014 폐막미사"]],
+hongju:["홍주순교성지","내포 교우들이 끌려가 순교한 고을","내포 지역에서 붙잡힌 많은 신자가 홍주 관아로 끌려와 신문받고 순교했습니다. 2014년 시복된 순교 복자들 가운데 여러 분이 이곳에서 순교했습니다.",["복자","관아 터"]],
+galmaemot:["갈매못순교성지","바닷가에서 순교한 다섯 성인","1866년 성금요일, 다블뤼 주교, 위앵 신부, 오메트르 신부와 황석두 루카, 장주기 요셉이 이 바닷가 모래사장에서 순교했습니다. 다섯 분 모두 1984년 성인으로 선포되었습니다. 서해를 바라보는 성지입니다.",["5위 성인","서해"]],
+darakgol:["다락골성지","최양업 토마스 신부의 고향과 줄무덤","한국의 두 번째 사제이자 '땀의 순교자'로 불리는 가경자 최양업 토마스 신부의 고향입니다. 산자락에 순교자들의 줄무덤이 남아 있어 조용히 기도하기 좋습니다.",["최양업 신부","줄무덤"]],
+hwangsae:["공주 황새바위성지","공주 감영의 순교 터","충청 감영이 있던 공주에서 많은 신자가 신문받고 이곳 금강 변 언덕에서 처형되었습니다. 대전에서 가까워 반나절 순례로도 좋습니다.",["감영","가까운 곳"]],
+surichigol:["수리치골성지","산속 교우촌과 성모성심회","박해를 피해 산속에 숨어 살던 교우촌입니다. 페레올 주교가 이곳에서 성모성심회를 세웠다고 전해집니다. 숲길을 따라 묵주기도를 바치기 좋습니다.",["교우촌","성모"]],
+gongseri:["공세리성당","한국에서 가장 아름다운 성당 중 하나","1895년 설립된 본당으로, 1922년 완공된 고딕 양식 성당과 오래된 나무들이 어우러져 아름답습니다. 이 지역 출신 순교자들을 기리는 공간도 있습니다.",["역사 성당","사진 명소"]],
+seonggeosan:["성거산성지","산 위의 교우촌과 줄무덤","박해 시대 깊은 산속에 교우촌이 있던 곳으로, 순교자들의 줄무덤이 남아 있습니다. 산길을 걸으며 묵상하기 좋습니다.",["교우촌","산길"]],
+jinsan:["진산성지","한국 교회 첫 순교의 고향","1791년 신해박해 때 순교한 복자 윤지충 바오로와 권상연 야고보의 고향입니다. 한국 교회 첫 순교자로 2014년 시복되었습니다. 대전에서 가장 가까운 성지 중 하나입니다.",["첫 순교자","가까운 곳"]]
+}},
+en:{
+ui:{hostcar:"Driving · for host families (Korean apps)",gbig:"Open Google Maps: transit from my location",maptip:"Map apps show Korean place names. Google Maps follows your phone's language. In Naver Map you can switch to English: My → Settings → Language.",nmap:"Naver Map",navnote:"Naver Map: when the shrine opens, tap Directions → Start. KakaoMap: if the start is empty, choose 'My location'.",title:"Daejeon Diocese Pilgrim Guide",lead:"A guide for young pilgrims visiting the Diocese of Daejeon during the diocesan days of World Youth Day Seoul 2027. Pick a one-day course and stamp each shrine you visit.",course:"One-day courses",note:"Distances are straight-line from Gungdong Church (approx.). Travel takes longer on the road.",all:"Shrines of the Diocese",host:"Notes for host families",words:"Korean to share",pray:"Pilgrim's prayer",praynote:"A short prayer written to pray together on the way.",foot:"Shrine descriptions and visitor information are compiled from public sources. Mass times can change, so please call before you visit.",photos:"Photos: Wikimedia Commons (Korea.net/KOCIS, Jjw, Mingooo), CC BY-SA. Each photo is credited.",home:"Gungdong Church",start:"Start",km:"≈ {k} km",dist:"From Gungdong",visit:"Visitor information",massL:"Mass",telL:"Phone",web:"Website",infonote:"Please call to confirm before visiting.",go:"How to get there",mapnote:"Dots show approximate locations. Directions start from where you are now.",car:"By car",bus:"By public transport",carnote:"If the start is empty, choose 'My location'.",kdir:"KakaoMap",gmap:"Google Maps",map:"View on Naver Map",stamp:"Stamp it",stamped:"Visited",allr:"All",count:"{v} of {n} visited",seal:"VISIT",photoBy:"Photo",nophoto:"Photos coming soon"},
+days:{daily:"Daily",mon:"Monday",tueSat:"Tue–Sat",tueSun:"Tue–Sun",sun:"Sunday",monClosed:"Closed on Mondays",book:"Pilgrim Masses by reservation with the office",call:"Call for Mass times",unknown:"Contact details being confirmed"},
+courses:{naepo:["Naepo, cradle of faith","St. Andrew Kim's birthplace and the churches of Naepo. The first course to recommend."],sea:["Martyrs by the sea","From Haemi International Shrine to Galmaemot on the West Sea."],near:["Half day nearby","Shrines close to Daejeon, good for the first day or a short schedule."]},
+hostl:["On arrival day, try the nearby half-day course while guests adjust; save Naepo for day two.","Mass times and group bookings differ by shrine, so call ahead.","Keep quiet inside shrines and follow signs about photos in churches.","Summer pilgrimages need water, hats and umbrellas, and rest in the shade.","Share small customs on day one: grace before meals, taking shoes off at home."],
+words:["Hello","Thank you","It's delicious","Peace be with you","Amen","Are you okay?","Good night"],
+prayer:"Lord, we walk the path of the martyrs who gave their lives for faith in this land. Gather us from many nations at one table as one family, and make us joyful witnesses to you in our daily lives. Amen.",
+s:{
+solmoe:["Solmoe Shrine","Birthplace of St. Andrew Kim Taegon","Birthplace of St. Andrew Kim Taegon (1821–1846), the first Korean priest. His family gave martyrs across four generations. During the 2014 Asian Youth Day, Pope Francis met young people from across Asia here. You can visit his family house, a museum and a large outdoor altar.",["St. Andrew Kim","Papal visit 2014"]],
+hapdeok:["Hapdeok Church","Twin-towered brick church of the Naepo region","The parish began in 1890 and moved here; the twin-towered brick church was built in 1929. It is the landmark church of Naepo, the cradle of Korean Catholicism, and pairs well with Solmoe and Sinri.",["Historic church","Naepo"]],
+sinri:["Sinri Shrine","Hidden base of the Church in persecution","St. Antoine Daveluy lived here and gathered the records of Korea's martyrs; it served as a key base of the Church during persecution. It is also the hometown of St. Thomas Son Jaseon. The martyrs' art museum in open fields is striking.",["Bp. Daveluy","1866 persecution"]],
+yeosaul:["Yeosaul Shrine","Home of the 'Apostle of Naepo'","Hometown of Blessed Louis Gonzaga Yi Jon-chang, who spread the Gospel through the Naepo region and made it the seedbed of Korean Catholicism.",["Bl. Yi Jon-chang","Naepo"]],
+haemi:["Haemi International Shrine","Land of the nameless martyrs","Countless believers were executed here during the persecutions, most of them unnamed. Villagers remembered the place as 'Yeosutgol' from the martyrs crying 'Jesu Maria'. The closing Mass of the 2014 Asian Youth Day was held here, and in 2020 the Holy See named it an international shrine.",["International shrine","AYD 2014"]],
+hongju:["Hongju Martyrs' Shrine","Town where Naepo believers were tried","Many believers arrested in the Naepo region were brought to the Hongju magistrate, tried and martyred. Several of the martyrs beatified in 2014 died here.",["Blessed martyrs"]],
+galmaemot:["Galmaemot Shrine","Five saints martyred by the sea","On Good Friday 1866, Bishop Daveluy, Fr. Huin, Fr. Aumaître, Luke Hwang Seok-du and Joseph Jang Ju-gi were martyred on this beach. All five were canonised in 1984. The shrine looks out over the West Sea.",["Five saints","Seaside"]],
+darakgol:["Darakgol Shrine","Home of Ven. Thomas Choe Yang-eop","Hometown of Venerable Thomas Choe Yang-eop, Korea's second priest, called the 'martyr of sweat' for his tireless travels. Rows of martyrs' graves on the hillside make it a quiet place for prayer.",["Ven. Choe","Martyrs' graves"]],
+hwangsae:["Hwangsaebawi Shrine","Execution ground of the provincial office","Gongju was the seat of the provincial government, and many believers were tried there and executed on this hill by the Geum River. Close to Daejeon, good for a half day.",["Close by"]],
+surichigol:["Surichigol Shrine","Mountain village of hidden believers","A village where believers hid from persecution in the mountains. Bishop Ferréol is said to have founded a Marian confraternity here. The forest path is lovely for praying the rosary.",["Hidden village","Marian"]],
+gongseri:["Gongseri Church","One of Korea's most beautiful churches","Founded in 1895, its Gothic church completed in 1922 stands among old trees. A memorial honours local martyrs.",["Historic church","Photo spot"]],
+seonggeosan:["Seonggeosan Shrine","Mountain village and martyrs' graves","A hidden village of believers lay deep in these mountains; rows of martyrs' graves remain. A good walk for meditation.",["Hidden village"]],
+jinsan:["Jinsan Shrine","Home of Korea's first martyrs","Hometown of Blessed Paul Yun Ji-chung and James Kwon Sang-yeon, martyred in 1791 as the first martyrs of the Korean Church and beatified in 2014. One of the closest shrines to Daejeon.",["First martyrs","Close by"]]
+}},
+es:{
+ui:{hostcar:"En coche · para familias de acogida (apps en coreano)",gbig:"Abrir Google Maps: transporte público desde mi ubicación",maptip:"Las apps de mapas muestran los nombres en coreano. Google Maps usa el idioma de tu teléfono. En Naver Map puedes cambiar a inglés: My → Ajustes → Idioma.",nmap:"Naver Map",navnote:"Naver Map: cuando se abra el santuario, toca Ruta → Iniciar. KakaoMap: si el origen está vacío, elige 'Mi ubicación'.",title:"Guía del Peregrino de Daejeon",lead:"Una guía para los jóvenes peregrinos que visitan la Diócesis de Daejeon durante los días en las diócesis de la JMJ Seúl 2027. Elige una ruta de un día y sella cada santuario que visites.",course:"Rutas de un día",note:"Las distancias son en línea recta desde la parroquia de Gungdong (aprox.). Por carretera se tarda más.",all:"Santuarios de la diócesis",host:"Notas para las familias de acogida",words:"Coreano para compartir",pray:"Oración del peregrino",praynote:"Una breve oración para rezar juntos en el camino.",foot:"Las descripciones y la información para visitantes provienen de fuentes públicas. Los horarios de misa pueden cambiar: llama antes de tu visita.",photos:"Fotos: Wikimedia Commons (Korea.net/KOCIS, Jjw, Mingooo), CC BY-SA. Cada foto indica su autor.",home:"Parroquia de Gungdong",start:"Salida",km:"≈ {k} km",dist:"Desde Gungdong",visit:"Información para visitantes",massL:"Misa",telL:"Teléfono",web:"Sitio web",infonote:"Llama para confirmar antes de ir.",go:"Cómo llegar",mapnote:"Los puntos muestran ubicaciones aproximadas. La ruta empieza donde estás ahora.",car:"En coche",bus:"En transporte público",carnote:"Si el origen está vacío, elige 'Mi ubicación'.",kdir:"KakaoMap",gmap:"Google Maps",map:"Ver en Naver Map",stamp:"Sellar",stamped:"Visitado",allr:"Todos",count:"{v} de {n} visitados",seal:"VISTO",photoBy:"Foto",nophoto:"Fotos próximamente"},
+days:{daily:"Todos los días",mon:"Lunes",tueSat:"Mar–Sáb",tueSun:"Mar–Dom",sun:"Domingo",monClosed:"Cerrado los lunes",book:"Misas para peregrinos con reserva previa",call:"Consulta el horario de misas por teléfono",unknown:"Datos de contacto en confirmación"},
+courses:{naepo:["Naepo, cuna de la fe","El lugar natal de san Andrés Kim y las iglesias de Naepo. La primera ruta que recomendamos."],sea:["Mártires junto al mar","Del santuario internacional de Haemi a Galmaemot, junto al mar del Oeste."],near:["Medio día cerca","Santuarios cercanos a Daejeon, ideales para el primer día o un horario corto."]},
+hostl:["El día de llegada, prueba la ruta cercana de medio día mientras los huéspedes se adaptan; deja Naepo para el segundo día.","Los horarios de misa y las reservas de grupo varían según el santuario: llama antes.","Guarda silencio en los santuarios y sigue las indicaciones sobre fotos en las iglesias.","En verano lleva agua, gorra y paraguas, y descansa a la sombra.","Comparte costumbres el primer día: la oración antes de comer, quitarse los zapatos en casa."],
+words:["Hola","Gracias","Está delicioso","La paz esté contigo","Amén","¿Estás bien?","Buenas noches"],
+prayer:"Señor, caminamos por la senda de los mártires que dieron su vida por la fe en esta tierra. Reúnenos, venidos de muchas naciones, en una sola mesa como una sola familia, y haz de nosotros testigos alegres tuyos en la vida de cada día. Amén.",
+s:{
+solmoe:["Santuario de Solmoe","Lugar natal de san Andrés Kim Taegon","Lugar natal de san Andrés Kim Taegon (1821–1846), el primer sacerdote coreano. Su familia dio mártires durante cuatro generaciones. En la Jornada Asiática de la Juventud de 2014, el papa Francisco se encontró aquí con jóvenes de toda Asia. Se pueden visitar su casa familiar, un museo y un gran altar al aire libre.",["San Andrés Kim","Visita papal 2014"]],
+hapdeok:["Iglesia de Hapdeok","Iglesia de ladrillo de dos torres en Naepo","La parroquia nació en 1890 y se trasladó aquí; la iglesia de ladrillo con dos torres se construyó en 1929. Es la iglesia emblemática de Naepo, cuna del catolicismo coreano, y combina bien con Solmoe y Sinri.",["Iglesia histórica","Naepo"]],
+sinri:["Santuario de Sinri","Base oculta de la Iglesia perseguida","Aquí vivió san Antonio Daveluy, que reunió los testimonios de los mártires coreanos; fue una base clave de la Iglesia durante la persecución. También es el pueblo natal de santo Tomás Son Jaseon. El museo de arte de los mártires, en medio del campo, es impresionante.",["Obispo Daveluy","Persecución de 1866"]],
+yeosaul:["Santuario de Yeosaul","Tierra del 'apóstol de Naepo'","Pueblo natal del beato Luis Gonzaga Yi Jon-chang, que llevó el Evangelio por la región de Naepo y la convirtió en semillero del catolicismo coreano.",["Beato Yi Jon-chang","Naepo"]],
+haemi:["Santuario Internacional de Haemi","Tierra de los mártires sin nombre","Innumerables creyentes fueron ejecutados aquí durante las persecuciones, la mayoría sin nombre conocido. Los vecinos recordaban el lugar como 'Yeosutgol' por los mártires que gritaban 'Jesús, María'. Aquí se celebró la misa de clausura de la Jornada Asiática de la Juventud de 2014, y en 2020 la Santa Sede lo declaró santuario internacional.",["Santuario internacional","JAJ 2014"]],
+hongju:["Santuario de los Mártires de Hongju","Ciudad donde se juzgó a los fieles de Naepo","Muchos creyentes detenidos en Naepo fueron llevados ante el magistrado de Hongju, juzgados y martirizados. Varios de los mártires beatificados en 2014 murieron aquí.",["Beatos mártires"]],
+galmaemot:["Santuario de Galmaemot","Cinco santos mártires junto al mar","El Viernes Santo de 1866, el obispo Daveluy, el P. Huin, el P. Aumaître, Lucas Hwang Seok-du y José Jang Ju-gi fueron martirizados en esta playa. Los cinco fueron canonizados en 1984. El santuario mira al mar del Oeste.",["Cinco santos","Junto al mar"]],
+darakgol:["Santuario de Darakgol","Tierra del Ven. Tomás Choe Yang-eop","Pueblo natal del venerable Tomás Choe Yang-eop, segundo sacerdote coreano, llamado 'mártir del sudor' por sus incansables viajes. Las filas de tumbas de mártires en la ladera hacen de él un lugar tranquilo para orar.",["Ven. Choe","Tumbas de mártires"]],
+hwangsae:["Santuario de Hwangsaebawi","Lugar de ejecución del gobierno provincial","Gongju era la sede del gobierno provincial; muchos creyentes fueron juzgados allí y ejecutados en esta colina junto al río Geum. Está cerca de Daejeon, ideal para medio día.",["Cerca"]],
+surichigol:["Santuario de Surichigol","Aldea de creyentes escondidos en la montaña","Una aldea donde los creyentes se escondían de la persecución. Se dice que el obispo Ferréol fundó aquí una cofradía mariana. El sendero del bosque es precioso para rezar el rosario.",["Aldea oculta","Mariano"]],
+gongseri:["Iglesia de Gongseri","Una de las iglesias más bellas de Corea","Fundada en 1895, su iglesia gótica terminada en 1922 se alza entre árboles centenarios. Un memorial honra a los mártires de la zona.",["Iglesia histórica","Lugar para fotos"]],
+seonggeosan:["Santuario de Seonggeosan","Aldea de montaña y tumbas de mártires","En lo profundo de estas montañas había una aldea oculta de creyentes; aún quedan filas de tumbas de mártires. Un buen paseo para meditar.",["Aldea oculta"]],
+jinsan:["Santuario de Jinsan","Tierra de los primeros mártires de Corea","Pueblo natal de los beatos Pablo Yun Ji-chung y Santiago Kwon Sang-yeon, martirizados en 1791 como primeros mártires de la Iglesia coreana y beatificados en 2014. Uno de los santuarios más cercanos a Daejeon.",["Primeros mártires","Cerca"]]
+}},
+fr:{
+ui:{hostcar:"En voiture · pour les familles d'accueil (applis en coréen)",gbig:"Ouvrir Google Maps : transports depuis ma position",maptip:"Les applis de cartes affichent les noms en coréen. Google Maps suit la langue de votre téléphone. Dans Naver Map, vous pouvez passer en anglais : My → Réglages → Langue.",nmap:"Naver Map",navnote:"Naver Map : quand le sanctuaire s'affiche, touchez Itinéraire → Démarrer. KakaoMap : si le départ est vide, choisissez « Ma position ».",title:"Guide du pèlerin de Daejeon",lead:"Un guide pour les jeunes pèlerins qui visitent le diocèse de Daejeon pendant les journées en diocèse des JMJ Séoul 2027. Choisissez un parcours d'une journée et tamponnez chaque sanctuaire visité.",course:"Parcours d'une journée",note:"Distances à vol d'oiseau depuis l'église de Gungdong (env.). Par la route, comptez plus.",all:"Sanctuaires du diocèse",host:"Notes pour les familles d'accueil",words:"Un peu de coréen",pray:"Prière du pèlerin",praynote:"Une courte prière à dire ensemble en chemin.",foot:"Les descriptions et informations pratiques proviennent de sources publiques. Les horaires des messes peuvent changer : appelez avant votre visite.",photos:"Photos : Wikimedia Commons (Korea.net/KOCIS, Jjw, Mingooo), CC BY-SA. Chaque photo est créditée.",home:"Église de Gungdong",start:"Départ",km:"≈ {k} km",dist:"Depuis Gungdong",visit:"Infos pratiques",massL:"Messe",telL:"Téléphone",web:"Site web",infonote:"Appelez pour confirmer avant de venir.",go:"Comment y aller",mapnote:"Les points indiquent des positions approximatives. L'itinéraire part de l'endroit où vous êtes.",car:"En voiture",bus:"En transports en commun",carnote:"Si le départ est vide, choisissez « Ma position ».",kdir:"KakaoMap",gmap:"Google Maps",map:"Voir sur Naver Map",stamp:"Tamponner",stamped:"Visité",allr:"Tous",count:"{v} sur {n} visités",seal:"VU",photoBy:"Photo",nophoto:"Photos à venir"},
+days:{daily:"Tous les jours",mon:"Lundi",tueSat:"Mar–Sam",tueSun:"Mar–Dim",sun:"Dimanche",monClosed:"Fermé le lundi",book:"Messes de pèlerinage sur réservation auprès du bureau",call:"Horaires des messes par téléphone",unknown:"Coordonnées en cours de vérification"},
+courses:{naepo:["Naepo, berceau de la foi","Le lieu de naissance de saint André Kim et les églises de Naepo. Le premier parcours à recommander."],sea:["Martyrs au bord de la mer","Du sanctuaire international de Haemi à Galmaemot, sur la mer de l'Ouest."],near:["Demi-journée à proximité","Des sanctuaires proches de Daejeon, parfaits pour le premier jour ou un emploi du temps serré."]},
+hostl:["Le jour de l'arrivée, proposez le parcours proche d'une demi-journée pendant que vos hôtes s'adaptent ; gardez Naepo pour le deuxième jour.","Les horaires des messes et les réservations de groupe varient selon les sanctuaires : appelez à l'avance.","Restez silencieux dans les sanctuaires et respectez les consignes pour les photos dans les églises.","En été, prévoyez de l'eau, un chapeau et un parapluie, et reposez-vous à l'ombre.","Partagez quelques coutumes dès le premier jour : la prière avant le repas, enlever ses chaussures à la maison."],
+words:["Bonjour","Merci","C'est délicieux","La paix soit avec toi","Amen","Ça va ?","Bonne nuit"],
+prayer:"Seigneur, nous marchons sur le chemin des martyrs qui ont donné leur vie pour la foi sur cette terre. Rassemble-nous, venus de nombreuses nations, autour d'une même table comme une seule famille, et fais de nous tes témoins joyeux dans notre vie de chaque jour. Amen.",
+s:{
+solmoe:["Sanctuaire de Solmoe","Lieu de naissance de saint André Kim Taegon","Lieu de naissance de saint André Kim Taegon (1821–1846), premier prêtre coréen. Sa famille a donné des martyrs sur quatre générations. Lors de la Journée asiatique de la jeunesse 2014, le pape François y a rencontré des jeunes de toute l'Asie. On peut visiter sa maison familiale, un musée et un grand autel en plein air.",["Saint André Kim","Visite papale 2014"]],
+hapdeok:["Église de Hapdeok","Église de briques à deux tours de Naepo","La paroisse est née en 1890 avant de s'installer ici ; l'église de briques à deux tours a été construite en 1929. C'est l'église emblématique de Naepo, berceau du catholicisme coréen, à visiter avec Solmoe et Sinri.",["Église historique","Naepo"]],
+sinri:["Sanctuaire de Sinri","Base cachée de l'Église persécutée","Saint Antoine Daveluy vécut ici et rassembla les récits des martyrs coréens ; ce fut une base essentielle de l'Église pendant la persécution. C'est aussi le village natal de saint Thomas Son Jaseon. Le musée d'art des martyrs, au milieu des champs, est saisissant.",["Mgr Daveluy","Persécution de 1866"]],
+yeosaul:["Sanctuaire de Yeosaul","Terre de « l'apôtre de Naepo »","Village natal du bienheureux Louis de Gonzague Yi Jon-chang, qui a annoncé l'Évangile dans la région de Naepo et en a fait le berceau du catholicisme coréen.",["Bx Yi Jon-chang","Naepo"]],
+haemi:["Sanctuaire international de Haemi","Terre des martyrs sans nom","D'innombrables croyants y ont été exécutés pendant les persécutions, la plupart restés anonymes. Les villageois appelaient ce lieu « Yeosutgol », en souvenir des martyrs qui criaient « Jésus, Marie ». La messe de clôture de la Journée asiatique de la jeunesse 2014 y a été célébrée, et en 2020 le Saint-Siège en a fait un sanctuaire international.",["Sanctuaire international","JAJ 2014"]],
+hongju:["Sanctuaire des martyrs de Hongju","Ville où furent jugés les fidèles de Naepo","De nombreux croyants arrêtés à Naepo furent conduits devant le magistrat de Hongju, jugés et martyrisés. Plusieurs des martyrs béatifiés en 2014 sont morts ici.",["Bienheureux martyrs"]],
+galmaemot:["Sanctuaire de Galmaemot","Cinq saints martyrs au bord de la mer","Le Vendredi saint 1866, Mgr Daveluy, le P. Huin, le P. Aumaître, Luc Hwang Seok-du et Joseph Jang Ju-gi furent martyrisés sur cette plage. Tous les cinq ont été canonisés en 1984. Le sanctuaire fait face à la mer de l'Ouest.",["Cinq saints","Bord de mer"]],
+darakgol:["Sanctuaire de Darakgol","Terre du vén. Thomas Choe Yang-eop","Village natal du vénérable Thomas Choe Yang-eop, deuxième prêtre coréen, surnommé « martyr de la sueur » pour ses voyages incessants. Les rangées de tombes de martyrs sur la colline en font un lieu de prière paisible.",["Vén. Choe","Tombes de martyrs"]],
+hwangsae:["Sanctuaire de Hwangsaebawi","Lieu d'exécution du gouvernement provincial","Gongju était le siège du gouvernement provincial ; de nombreux croyants y furent jugés puis exécutés sur cette colline au bord du fleuve Geum. Proche de Daejeon, idéal pour une demi-journée.",["À proximité"]],
+surichigol:["Sanctuaire de Surichigol","Village caché dans la montagne","Un village où les croyants se cachaient de la persécution. On dit que Mgr Ferréol y fonda une confrérie mariale. Le chemin forestier se prête bien à la prière du chapelet.",["Village caché","Marial"]],
+gongseri:["Église de Gongseri","L'une des plus belles églises de Corée","Fondée en 1895, son église gothique achevée en 1922 se dresse parmi de vieux arbres. Un mémorial honore les martyrs de la région.",["Église historique","Lieu à photographier"]],
+seonggeosan:["Sanctuaire de Seonggeosan","Village de montagne et tombes de martyrs","Un village caché de croyants se trouvait au cœur de ces montagnes ; des rangées de tombes de martyrs y demeurent. Une belle marche pour méditer.",["Village caché"]],
+jinsan:["Sanctuaire de Jinsan","Terre des premiers martyrs de Corée","Village natal des bienheureux Paul Yun Ji-chung et Jacques Kwon Sang-yeon, martyrisés en 1791, premiers martyrs de l'Église coréenne, béatifiés en 2014. L'un des sanctuaires les plus proches de Daejeon.",["Premiers martyrs","À proximité"]]
+}},
+it:{
+ui:{hostcar:"In auto · per le famiglie ospitanti (app in coreano)",gbig:"Apri Google Maps: mezzi pubblici dalla mia posizione",maptip:"Le app di mappe mostrano i nomi in coreano. Google Maps segue la lingua del telefono. In Naver Map puoi passare all'inglese: My → Impostazioni → Lingua.",nmap:"Naver Map",navnote:"Naver Map: quando si apre il santuario, tocca Indicazioni → Avvia. KakaoMap: se la partenza è vuota, scegli 'La mia posizione'.",title:"Guida del pellegrino di Daejeon",lead:"Una guida per i giovani pellegrini che visitano la Diocesi di Daejeon durante i giorni nelle diocesi della GMG Seoul 2027. Scegli un itinerario di un giorno e timbra ogni santuario che visiti.",course:"Itinerari di un giorno",note:"Distanze in linea d'aria dalla chiesa di Gungdong (circa). Su strada ci vuole di più.",all:"Santuari della diocesi",host:"Note per le famiglie ospitanti",words:"Un po' di coreano",pray:"Preghiera del pellegrino",praynote:"Una breve preghiera da recitare insieme lungo il cammino.",foot:"Descrizioni e informazioni per i visitatori provengono da fonti pubbliche. Gli orari delle Messe possono cambiare: telefona prima della visita.",photos:"Foto: Wikimedia Commons (Korea.net/KOCIS, Jjw, Mingooo), CC BY-SA. Ogni foto riporta l'autore.",home:"Chiesa di Gungdong",start:"Partenza",km:"≈ {k} km",dist:"Da Gungdong",visit:"Informazioni per la visita",massL:"Messa",telL:"Telefono",web:"Sito web",infonote:"Telefona per conferma prima di andare.",go:"Come arrivare",mapnote:"I punti indicano posizioni approssimative. Il percorso parte da dove ti trovi.",car:"In auto",bus:"Con i mezzi pubblici",carnote:"Se la partenza è vuota, scegli 'La mia posizione'.",kdir:"KakaoMap",gmap:"Google Maps",map:"Vedi su Naver Map",stamp:"Timbra",stamped:"Visitato",allr:"Tutti",count:"{v} su {n} visitati",seal:"VISTO",photoBy:"Foto",nophoto:"Foto in arrivo"},
+days:{daily:"Ogni giorno",mon:"Lunedì",tueSat:"Mar–Sab",tueSun:"Mar–Dom",sun:"Domenica",monClosed:"Chiuso il lunedì",book:"Messe per pellegrini su prenotazione presso l'ufficio",call:"Orari delle Messe per telefono",unknown:"Recapiti in verifica"},
+courses:{naepo:["Naepo, culla della fede","Il luogo natale di sant'Andrea Kim e le chiese di Naepo. Il primo itinerario da consigliare."],sea:["Martiri sul mare","Dal santuario internazionale di Haemi a Galmaemot, sul Mar Occidentale."],near:["Mezza giornata vicino","Santuari vicini a Daejeon, ideali per il primo giorno o per poco tempo."]},
+hostl:["Il giorno dell'arrivo proponete l'itinerario vicino di mezza giornata mentre gli ospiti si ambientano; tenete Naepo per il secondo giorno.","Orari delle Messe e prenotazioni di gruppo cambiano da santuario a santuario: telefonate prima.","Mantenete il silenzio nei santuari e seguite le indicazioni sulle foto nelle chiese.","D'estate portate acqua, cappello e ombrello, e riposatevi all'ombra.","Il primo giorno condividete qualche usanza: la preghiera prima dei pasti, togliersi le scarpe in casa."],
+words:["Ciao","Grazie","È buonissimo","La pace sia con te","Amen","Tutto bene?","Buona notte"],
+prayer:"Signore, camminiamo sulla via dei martiri che hanno dato la vita per la fede in questa terra. Riuniscici, venuti da molte nazioni, attorno a un'unica tavola come una sola famiglia, e rendici tuoi testimoni gioiosi nella vita di ogni giorno. Amen.",
+s:{
+solmoe:["Santuario di Solmoe","Luogo natale di sant'Andrea Kim Taegon","Luogo natale di sant'Andrea Kim Taegon (1821–1846), il primo sacerdote coreano. La sua famiglia ha dato martiri per quattro generazioni. Durante la Giornata asiatica della gioventù 2014 papa Francesco vi incontrò giovani da tutta l'Asia. Si possono visitare la casa di famiglia, un museo e un grande altare all'aperto.",["Sant'Andrea Kim","Visita papale 2014"]],
+hapdeok:["Chiesa di Hapdeok","Chiesa in mattoni a due torri di Naepo","La parrocchia nacque nel 1890 e si trasferì qui; la chiesa in mattoni a due torri fu costruita nel 1929. È la chiesa simbolo di Naepo, culla del cattolicesimo coreano, da visitare insieme a Solmoe e Sinri.",["Chiesa storica","Naepo"]],
+sinri:["Santuario di Sinri","Base nascosta della Chiesa perseguitata","Qui visse sant'Antonio Daveluy, che raccolse le memorie dei martiri coreani; fu una base fondamentale della Chiesa durante la persecuzione. È anche il villaggio natale di san Tommaso Son Jaseon. Il museo d'arte dei martiri, in mezzo ai campi, è suggestivo.",["Mons. Daveluy","Persecuzione del 1866"]],
+yeosaul:["Santuario di Yeosaul","Terra dell'«apostolo di Naepo»","Villaggio natale del beato Luigi Gonzaga Yi Jon-chang, che portò il Vangelo nella regione di Naepo e ne fece il vivaio del cattolicesimo coreano.",["Beato Yi Jon-chang","Naepo"]],
+haemi:["Santuario internazionale di Haemi","Terra dei martiri senza nome","Innumerevoli fedeli furono giustiziati qui durante le persecuzioni, quasi tutti senza nome. Gli abitanti ricordavano il luogo come «Yeosutgol», dai martiri che gridavano «Gesù, Maria». Qui fu celebrata la Messa conclusiva della Giornata asiatica della gioventù 2014, e nel 2020 la Santa Sede lo ha dichiarato santuario internazionale.",["Santuario internazionale","GAG 2014"]],
+hongju:["Santuario dei martiri di Hongju","Città dove furono processati i fedeli di Naepo","Molti fedeli arrestati a Naepo furono portati davanti al magistrato di Hongju, processati e martirizzati. Diversi martiri beatificati nel 2014 morirono qui.",["Beati martiri"]],
+galmaemot:["Santuario di Galmaemot","Cinque santi martiri sul mare","Il Venerdì Santo del 1866 il vescovo Daveluy, p. Huin, p. Aumaître, Luca Hwang Seok-du e Giuseppe Jang Ju-gi furono martirizzati su questa spiaggia. Tutti e cinque furono canonizzati nel 1984. Il santuario guarda il Mar Occidentale.",["Cinque santi","Sul mare"]],
+darakgol:["Santuario di Darakgol","Terra del ven. Tommaso Choe Yang-eop","Villaggio natale del venerabile Tommaso Choe Yang-eop, secondo sacerdote coreano, detto «martire del sudore» per i suoi instancabili viaggi. Le file di tombe dei martiri sulla collina ne fanno un luogo quieto di preghiera.",["Ven. Choe","Tombe dei martiri"]],
+hwangsae:["Santuario di Hwangsaebawi","Luogo di esecuzione del governo provinciale","Gongju era la sede del governo provinciale; molti fedeli vi furono processati e giustiziati su questa collina lungo il fiume Geum. Vicino a Daejeon, ideale per mezza giornata.",["Vicino"]],
+surichigol:["Santuario di Surichigol","Villaggio di fedeli nascosti tra i monti","Un villaggio dove i fedeli si nascondevano dalla persecuzione. Si dice che il vescovo Ferréol vi abbia fondato una confraternita mariana. Il sentiero nel bosco è bellissimo per recitare il rosario.",["Villaggio nascosto","Mariano"]],
+gongseri:["Chiesa di Gongseri","Una delle chiese più belle della Corea","Fondata nel 1895, la sua chiesa gotica completata nel 1922 sorge tra alberi secolari. Un memoriale onora i martiri della zona.",["Chiesa storica","Luogo per foto"]],
+seonggeosan:["Santuario di Seonggeosan","Villaggio di montagna e tombe dei martiri","Nel cuore di questi monti sorgeva un villaggio nascosto di fedeli; rimangono file di tombe dei martiri. Una bella camminata per meditare.",["Villaggio nascosto"]],
+jinsan:["Santuario di Jinsan","Terra dei primi martiri della Corea","Villaggio natale dei beati Paolo Yun Ji-chung e Giacomo Kwon Sang-yeon, martirizzati nel 1791 come primi martiri della Chiesa coreana e beatificati nel 2014. Uno dei santuari più vicini a Daejeon.",["Primi martiri","Vicino"]]
+}},
+pt:{
+ui:{hostcar:"De carro · para as famílias de acolhimento (apps em coreano)",gbig:"Abrir Google Maps: transporte público a partir da minha localização",maptip:"As apps de mapas mostram os nomes em coreano. O Google Maps segue o idioma do telemóvel. No Naver Map pode mudar para inglês: My → Definições → Idioma.",nmap:"Naver Map",navnote:"Naver Map: quando o santuário abrir, toque em Rotas → Iniciar. KakaoMap: se a partida estiver vazia, escolha 'Minha localização'.",title:"Guia do Peregrino de Daejeon",lead:"Um guia para os jovens peregrinos que visitam a Diocese de Daejeon durante os dias nas dioceses da JMJ Seul 2027. Escolha um roteiro de um dia e carimbe cada santuário que visitar.",course:"Roteiros de um dia",note:"Distâncias em linha reta a partir da igreja de Gungdong (aprox.). Pela estrada demora mais.",all:"Santuários da diocese",host:"Notas para as famílias de acolhimento",words:"Coreano para partilhar",pray:"Oração do peregrino",praynote:"Uma breve oração para rezar juntos pelo caminho.",foot:"As descrições e informações para visitantes vêm de fontes públicas. Os horários das missas podem mudar: telefone antes da visita.",photos:"Fotos: Wikimedia Commons (Korea.net/KOCIS, Jjw, Mingooo), CC BY-SA. Cada foto indica o autor.",home:"Igreja de Gungdong",start:"Partida",km:"≈ {k} km",dist:"Desde Gungdong",visit:"Informações para visitantes",massL:"Missa",telL:"Telefone",web:"Site",infonote:"Telefone para confirmar antes de ir.",go:"Como chegar",mapnote:"Os pontos mostram locais aproximados. O trajeto começa onde você está agora.",car:"De carro",bus:"De transporte público",carnote:"Se a partida estiver vazia, escolha 'Minha localização'.",kdir:"KakaoMap",gmap:"Google Maps",map:"Ver no Naver Map",stamp:"Carimbar",stamped:"Visitado",allr:"Todos",count:"{v} de {n} visitados",seal:"VISTO",photoBy:"Foto",nophoto:"Fotos em breve"},
+days:{daily:"Todos os dias",mon:"Segunda-feira",tueSat:"Ter–Sáb",tueSun:"Ter–Dom",sun:"Domingo",monClosed:"Fechado às segundas",book:"Missas de peregrinação com reserva no escritório",call:"Horário das missas por telefone",unknown:"Contactos em confirmação"},
+courses:{naepo:["Naepo, berço da fé","A terra natal de Santo André Kim e as igrejas de Naepo. O primeiro roteiro a recomendar."],sea:["Mártires junto ao mar","Do santuário internacional de Haemi a Galmaemot, junto ao Mar Ocidental."],near:["Meio dia por perto","Santuários perto de Daejeon, bons para o primeiro dia ou um horário curto."]},
+hostl:["No dia da chegada, faça o roteiro próximo de meio dia enquanto os hóspedes se adaptam; deixe Naepo para o segundo dia.","Os horários das missas e as reservas de grupo variam de santuário para santuário: telefone antes.","Faça silêncio nos santuários e siga as indicações sobre fotos nas igrejas.","No verão leve água, chapéu e guarda-chuva, e descanse à sombra.","Partilhe alguns costumes no primeiro dia: a oração antes das refeições, tirar os sapatos em casa."],
+words:["Olá","Obrigado","Está delicioso","A paz esteja contigo","Amém","Está tudo bem?","Boa noite"],
+prayer:"Senhor, caminhamos pelo caminho dos mártires que deram a vida pela fé nesta terra. Reúne-nos, vindos de muitas nações, à volta de uma só mesa como uma só família, e faz de nós teus testemunhas alegres na vida de cada dia. Amém.",
+s:{
+solmoe:["Santuário de Solmoe","Terra natal de Santo André Kim Taegon","Terra natal de Santo André Kim Taegon (1821–1846), o primeiro sacerdote coreano. A sua família deu mártires durante quatro gerações. Na Jornada Asiática da Juventude de 2014, o Papa Francisco encontrou-se aqui com jovens de toda a Ásia. É possível visitar a casa da família, um museu e um grande altar ao ar livre.",["Santo André Kim","Visita papal 2014"]],
+hapdeok:["Igreja de Hapdeok","Igreja de tijolo com duas torres em Naepo","A paróquia nasceu em 1890 e mudou-se para aqui; a igreja de tijolo com duas torres foi construída em 1929. É a igreja emblemática de Naepo, berço do catolicismo coreano, e combina bem com Solmoe e Sinri.",["Igreja histórica","Naepo"]],
+sinri:["Santuário de Sinri","Base escondida da Igreja perseguida","Aqui viveu Santo António Daveluy, que reuniu os relatos dos mártires coreanos; foi uma base essencial da Igreja durante a perseguição. É também a terra natal de São Tomé Son Jaseon. O museu de arte dos mártires, no meio dos campos, é impressionante.",["Bispo Daveluy","Perseguição de 1866"]],
+yeosaul:["Santuário de Yeosaul","Terra do 'apóstolo de Naepo'","Terra natal do beato Luís Gonzaga Yi Jon-chang, que levou o Evangelho à região de Naepo e fez dela o viveiro do catolicismo coreano.",["Beato Yi Jon-chang","Naepo"]],
+haemi:["Santuário Internacional de Haemi","Terra dos mártires sem nome","Inúmeros fiéis foram executados aqui durante as perseguições, a maioria sem nome conhecido. Os habitantes lembravam o lugar como 'Yeosutgol', pelos mártires que gritavam 'Jesus, Maria'. Aqui se celebrou a missa de encerramento da Jornada Asiática da Juventude de 2014, e em 2020 a Santa Sé declarou-o santuário internacional.",["Santuário internacional","JAJ 2014"]],
+hongju:["Santuário dos Mártires de Hongju","Cidade onde os fiéis de Naepo foram julgados","Muitos fiéis presos em Naepo foram levados ao magistrado de Hongju, julgados e martirizados. Vários dos mártires beatificados em 2014 morreram aqui.",["Beatos mártires"]],
+galmaemot:["Santuário de Galmaemot","Cinco santos mártires junto ao mar","Na Sexta-feira Santa de 1866, o bispo Daveluy, o P. Huin, o P. Aumaître, Lucas Hwang Seok-du e José Jang Ju-gi foram martirizados nesta praia. Os cinco foram canonizados em 1984. O santuário está voltado para o Mar Ocidental.",["Cinco santos","Junto ao mar"]],
+darakgol:["Santuário de Darakgol","Terra do Ven. Tomé Choe Yang-eop","Terra natal do venerável Tomé Choe Yang-eop, segundo sacerdote coreano, chamado 'mártir do suor' pelas suas viagens incansáveis. As filas de túmulos de mártires na encosta fazem dele um lugar tranquilo de oração.",["Ven. Choe","Túmulos de mártires"]],
+hwangsae:["Santuário de Hwangsaebawi","Local de execução do governo provincial","Gongju era a sede do governo provincial; muitos fiéis foram julgados ali e executados nesta colina junto ao rio Geum. Perto de Daejeon, bom para meio dia.",["Perto"]],
+surichigol:["Santuário de Surichigol","Aldeia de fiéis escondidos na montanha","Uma aldeia onde os fiéis se escondiam da perseguição. Diz-se que o bispo Ferréol fundou aqui uma confraria mariana. O caminho na floresta é ótimo para rezar o terço.",["Aldeia escondida","Mariano"]],
+gongseri:["Igreja de Gongseri","Uma das igrejas mais bonitas da Coreia","Fundada em 1895, a sua igreja gótica concluída em 1922 ergue-se entre árvores antigas. Um memorial homenageia os mártires da região.",["Igreja histórica","Lugar para fotos"]],
+seonggeosan:["Santuário de Seonggeosan","Aldeia de montanha e túmulos de mártires","No coração destas montanhas existia uma aldeia escondida de fiéis; ainda restam filas de túmulos de mártires. Uma boa caminhada para meditar.",["Aldeia escondida"]],
+jinsan:["Santuário de Jinsan","Terra dos primeiros mártires da Coreia","Terra natal dos beatos Paulo Yun Ji-chung e Tiago Kwon Sang-yeon, martirizados em 1791 como primeiros mártires da Igreja coreana e beatificados em 2014. Um dos santuários mais próximos de Daejeon.",["Primeiros mártires","Perto"]]
+}}
+};
+const KW=[["안녕하세요","annyeong-haseyo"],["감사합니다","gamsa-hamnida"],["맛있어요","masisseoyo"],["평화를 빕니다","pyeonghwa-reul bimnida"],["아멘","amen"],["괜찮아요?","gwaenchanayo?"],["잘 자요","jal jayo"]];
+
+let lang="ko",course="naepo",sel="solmoe",reg="all",photo=0,visited={};
+try{visited=JSON.parse(localStorage.getItem("djvisit")||"{}")}catch(e){}
+try{const l=localStorage.getItem("djlang");if(TX[l])lang=l;else{const n=(navigator.language||"ko").slice(0,2);if(TX[n])lang=n;else if(n!=="ko")lang="en"}}catch(e){}
+const save=()=>{try{localStorage.setItem("djvisit",JSON.stringify(visited));localStorage.setItem("djlang",lang)}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const km=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dg=r(b.lng-a.lng);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dg/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)))};
+const get=id=>S.find(s=>s.id===id);
+const img=(f,w)=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+w;
+const regName=r=>REG[r][lang==="ko"?0:1];
+window.__noimg=el=>{const f=el.closest(".main,.cov,.thumbs button");if(f&&!f.querySelector(".nophoto")){el.remove();f.insertAdjacentHTML("beforeend",`<div class="nophoto">${esc(TX[lang].ui.nophoto)}</div>`)}};
+function render(){
+const T=TX[lang],t=T.ui;document.documentElement.lang=lang;document.title=t.title;
+["title","lead","course","note","all","host","words","pray","praynote","foot","photos"].forEach(k=>{const el=$("t-"+k);if(el)el.textContent=t[k]});
+$("langs").innerHTML=LANGS.map(([c,n,a])=>`<button data-l="${c}" aria-pressed="${c===lang}" title="${n}" aria-label="${n}">${a}</button>`).join("");
+$("courses").innerHTML=Object.keys(COURSES).map(c=>`<button data-c="${c}" aria-pressed="${c===course}">${esc(T.courses[c][0])}</button>`).join("");
+$("cdesc").textContent=T.courses[course][1];
+$("line").innerHTML=`<div class="stop home"><span class="dot">✝</span><b>${esc(t.home)}</b><small>${esc(t.start)}</small></div>`+COURSES[course].map((id,i)=>{const s=get(id);return `<button class="stop" data-s="${id}"><span class="dot">${i+1}</span><b>${esc(T.s[id][0])}</b><small>${esc(regName(s.r))} · ${t.km.replace("{k}",km(HOME,s))}</small></button>`}).join("");
+const s=get(sel),L=T.s[sel],q=encodeURIComponent(KONAME[sel]),ph=PH[sel]||[];if(photo>=ph.length)photo=0;
+const X=v=>20+(v-126.4)/(127.45-126.4)*360,Y=v=>20+(36.98-v)/(36.98-36.08)*260,south=s.lat<HOME.lat;
+const mini=`<svg class="mini" viewBox="0 0 400 300" role="img" aria-label="${esc(L[0])}">${S.map(o=>`<circle cx="${X(o.lng)}" cy="${Y(o.lat)}" r="4" fill="var(--mut)" opacity=".45"/>`).join("")}<line x1="${X(HOME.lng)}" y1="${Y(HOME.lat)}" x2="${X(s.lng)}" y2="${Y(s.lat)}" stroke="var(--gold)" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/><circle cx="${X(HOME.lng)}" cy="${Y(HOME.lat)}" r="8" fill="var(--gold)"/><text x="${X(HOME.lng)-12}" y="${Y(HOME.lat)+(south?-12:24)}" text-anchor="end">${esc(t.home)}</text><circle cx="${X(s.lng)}" cy="${Y(s.lat)}" r="10" fill="var(--red)"/><text x="${X(s.lng)}" y="${Y(s.lat)+(south?28:-16)}" text-anchor="middle" font-weight="700">${esc(L[0])}</text></svg>`;
+const p=ph[photo];
+const gal=ph.length?`<div class="gal"><div class="main"><img src="${img(p[0],960)}" alt="${esc(L[0])}" onerror="__noimg(this)"></div>${ph.length>1?`<div class="thumbs">${ph.map((x,i)=>`<button data-p="${i}" aria-pressed="${i===photo}" aria-label="${i+1}"><img src="${img(x[0],330)}" alt="" loading="lazy" onerror="__noimg(this)"></button>`).join("")}</div>`:""}<div class="credit">${esc(t.photoBy)}: <a href="${p[3]}">${esc(p[1])}, ${esc(p[2])}, Wikimedia Commons</a></div></div>`:`<div class="gal"><div class="main"><div class="nophoto">${esc(t.nophoto)}</div></div></div>`;
+const mass=`<ul class="mass">${s.mass.map(m=>`<li><span>${esc(T.days[m[0]])}</span>${m[1]?`<b>${m[1]}</b>`:""}</li>`).join("")}</ul>`;
+$("det").innerHTML=`<div>${gal}<div>${L[3].map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div><h2>${esc(L[0])}</h2><p><b>${esc(L[1])}</b></p><p>${esc(L[2])}</p></div>
+<div class="meta"><dl>
+<div><dt>${esc(t.visit)} · ${esc(regName(s.r))} · ${t.km.replace("{k}",km(HOME,s))}</dt></div>
+<div><dt>${esc(t.massL)}</dt><dd>${mass}</dd></div>
+${s.tel?`<div><dt>${esc(t.telL)}</dt><dd><a class="tel" href="tel:${s.tel.replace(/-/g,"")}">${s.tel}</a></dd></div>`:""}
+${s.web?`<div><dt>${esc(t.web)}</dt><dd><a href="${s.web}">${s.web.replace("http://","")}</a></dd></div>`:""}
+<div class="small">${esc(t.infonote)}</div>
+<div><dt>${esc(t.go)}</dt><dd>${mini}<span class="small">${esc(t.mapnote)}</span></dd></div>
+${lang==="ko"?`<div><dt>${esc(lang==="ko"?t.car:t.hostcar)}</dt><dd class="links"><a class="btn${lang==="ko"?" go":""}" href="nmap://search?query=${q}&appname=https://daejeon-pilgrim.github.io" data-web="https://m.map.naver.com/search2/search.naver?query=${q}">${esc(t.nmap)}</a><a class="btn${lang==="ko"?" go":""}" href="https://map.kakao.com/?eName=${q}&target=car">${esc(t.kdir)}</a></dd><span class="small">${esc(t.navnote)}</span></div>
+<div><dt>${esc(t.bus)}</dt><dd class="links"><a class="btn go${lang==="ko"?"":" big"}" href="https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=transit">${esc(lang==="ko"?t.gmap:t.gbig)}</a>${lang==="ko"?`<a class="btn" href="https://map.kakao.com/?eName=${q}&target=traffic">${esc(t.kdir)}</a>`:""}</dd>${t.maptip?`<div class="maptip">${esc(t.maptip)}</div>`:""}</div>`:`<div><dt>${esc(t.bus)}</dt><dd class="links"><a class="btn go${lang==="ko"?"":" big"}" href="https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=transit">${esc(lang==="ko"?t.gmap:t.gbig)}</a>${lang==="ko"?`<a class="btn" href="https://map.kakao.com/?eName=${q}&target=traffic">${esc(t.kdir)}</a>`:""}</dd>${t.maptip?`<div class="maptip">${esc(t.maptip)}</div>`:""}</div>
+<div><dt>${esc(lang==="ko"?t.car:t.hostcar)}</dt><dd class="links"><a class="btn${lang==="ko"?" go":""}" href="nmap://search?query=${q}&appname=https://daejeon-pilgrim.github.io" data-web="https://m.map.naver.com/search2/search.naver?query=${q}">${esc(t.nmap)}</a><a class="btn${lang==="ko"?" go":""}" href="https://map.kakao.com/?eName=${q}&target=car">${esc(t.kdir)}</a></dd><span class="small">${esc(t.navnote)}</span></div>`}
+</dl>
+<div class="links"><button class="btn stamp" data-v="${sel}" aria-pressed="${!!visited[sel]}">${esc(visited[sel]?t.stamped:t.stamp)}</button></div></div>`;
+try{history.replaceState(null,"","#"+sel)}catch(e){}
+$("regions").innerHTML=[["all",t.allr]].concat(Object.keys(REG).map(k=>[k,regName(k)])).map(([k,n])=>`<button data-r="${k}" aria-pressed="${k===reg}">${esc(n)}</button>`).join("");
+const list=S.filter(s=>reg==="all"||s.r===reg).sort((a,b)=>km(HOME,a)-km(HOME,b));
+$("grid").innerHTML=list.map(s=>{const c=(PH[s.id]||[])[0];return `<button class="card" data-s="${s.id}"><div class="cov">${c?`<img src="${img(c[0],500)}" alt="" loading="lazy" onerror="__noimg(this)">`:`<div class="nophoto">${esc(t.nophoto)}</div>`}</div>${visited[s.id]?`<span class="seal">${esc(t.seal)}</span>`:""}<div class="cb"><span class="reg">${esc(regName(s.r))} · ${t.km.replace("{k}",km(HOME,s))}</span><h3>${esc(T.s[s.id][0])}</h3><p>${esc(T.s[s.id][1])}</p></div></button>`}).join("");
+$("count").textContent=t.count.replace("{n}",S.length).replace("{v}",S.filter(s=>visited[s.id]).length);
+$("hostlist").innerHTML=T.hostl.map(x=>`<li>${esc(x)}</li>`).join("");
+$("words").innerHTML=KW.map((w,i)=>`<tr><td>${w[0]}</td><td>${w[1]}</td>${lang==="ko"?"":`<td>${esc(T.words[i])}</td>`}</tr>`).join("");
+$("prayer").textContent=T.prayer;
+}
+document.addEventListener("click",e=>{
+const a=e.target.closest("a[data-web]");if(a){const w=a.dataset.web;const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);if(!mobile){e.preventDefault();location.href=w;return}let left=false;const h=()=>{left=true};document.addEventListener("visibilitychange",h,{once:true});setTimeout(()=>{if(!left&&!document.hidden)location.href=w},1600);return}
+const b=e.target.closest("button");if(!b)return;
+if(b.dataset.l){lang=b.dataset.l;save()}
+else if(b.dataset.c){course=b.dataset.c;sel=COURSES[course][0];photo=0}
+else if(b.dataset.r){reg=b.dataset.r}
+else if(b.dataset.p){photo=+b.dataset.p}
+else if(b.dataset.v){visited[b.dataset.v]=!visited[b.dataset.v];save()}
+else if(b.dataset.s){sel=b.dataset.s;photo=0;render();$("detail").scrollIntoView({behavior:"smooth",block:"start"});return}
+else return;
+render();
+});
+const fromHash=()=>{const h=location.hash.slice(1);if(get(h)){sel=h;photo=0;return true}return false};
+const opened=fromHash();
+render();
+if(opened)$("detail").scrollIntoView({block:"start"});
+addEventListener("hashchange",()=>{if(fromHash()){render();$("detail").scrollIntoView({behavior:"smooth",block:"start"})}});
+}
+</script>
+</body>
+</html>

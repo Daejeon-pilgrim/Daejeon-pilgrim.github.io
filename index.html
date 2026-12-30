@@ -6,7 +6,7 @@
 <meta name="description" content="2027 서울 세계청년대회(WYD) 기간에 대전교구를 찾는 청년 순례자를 위한 성지 안내 · Pilgrim guide to the shrines of the Diocese of Daejeon">
 <title>대전교구 성지 길잡이 · Daejeon Pilgrim Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#1d1416,#f2eced);--mut:light-dark(#6b5d60,#b3a7aa);--red:light-dark(#a8102c,#ff6b81);--redf:light-dark(#a8102c,#5c0a19);--sea:light-dark(#0b4f8a,#7cb6ee);--gold:light-dark(#c98a00,#f0bd3a);--line:light-dark(#eadfe1,#2f282b);--card:light-dark(#fbf7f7,#1b171a);--ph:light-dark(#efe6e8,#241e21)}
 *{box-sizing:border-box;min-width:0}
@@ -92,6 +92,9 @@ td:last-child{color:var(--mut)}
 footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 footer p{margin:0 0 8px}
 @media(max-width:700px){.det{grid-template-columns:1fr}.line{grid-auto-flow:row;grid-auto-columns:auto;gap:14px}.line::before{left:24px;right:auto;top:20px;bottom:20px;width:8px;height:auto}.stop{display:grid;grid-template-columns:52px 1fr;column-gap:14px;text-align:left;align-items:center}.dot{margin:0;grid-row:span 2}}
+:lang(ja) body{font-family:"Noto Sans JP","Hiragino Sans","Noto Sans KR",system-ui,sans-serif}
+:lang(ja) :is(h1,h2,h3,.prayer){font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;line-break:strict}
+:lang(ja) :is(h1,h2,h3){letter-spacing:0;word-break:auto-phrase;line-height:1.3}
 </style>
 </head>
 <body>
@@ -127,7 +130,7 @@ footer p{margin:0 0 8px}
 <script>
 {
 const HOME={lat:36.362,lng:127.346};
-const LANGS=[["ko","한국어","KO"],["en","English","EN"],["es","Español","ES"],["fr","Français","FR"],["it","Italiano","IT"],["pt","Português","PT"]];
+const LANGS=[["ko","한국어","KO"],["en","English","EN"],["es","Español","ES"],["fr","Français","FR"],["it","Italiano","IT"],["pt","Português","PT"],["ja","日本語","JA"]];
 const PH={"darakgol": [1,2,3,4,5,6,7].map(n=>["img/darakgol-"+n+".jpg"]), "seonggeosan": [1,2,3,4,5].map(n=>["img/seonggeosan-"+n+".jpg"]), "galmaemot": [1,2,3,4,5].map(n=>["img/galmaemot-"+n+".jpg"]), "jinsan": [1,2,3,4].map(n=>["img/jinsan-"+n+".jpg"]), "surichigol": [1,2,3,4,5,6,7,8,9].map(n=>["img/surichigol-"+n+".jpg"]), "hwangsae": [1,2,3,4,5,6].map(n=>["img/hwangsae-"+n+".jpg"]), "solmoe": [["Korea Shrine of Somoe 10 (14208921723).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Shrine_of_Somoe_10_(14208921723).jpg"], ["Korea Shrine of Somoe 05 (14002139740).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Shrine_of_Somoe_05_(14002139740).jpg"], ["Korea Pope Francis Solmoe Shrine 05 (14924913262).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Pope_Francis_Solmoe_Shrine_05_(14924913262).jpg"]], "hapdeok": [["Korea Hapdeok Catholic Church 01 (14217783204).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Hapdeok_Catholic_Church_01_(14217783204).jpg"], ["Korea Hapdeok Catholic Church 05 (14194813706).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Hapdeok_Catholic_Church_05_(14194813706).jpg"], ["Korea Hapdeok Catholic Church 12 (14031391627).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Hapdeok_Catholic_Church_12_(14031391627).jpg"]], "sinri": [["Korea Shrine of Sinri 01 (14031372427).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Shrine_of_Sinri_01_(14031372427).jpg"], ["Korea Shrine of Sinri 09 (14031293488).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Shrine_of_Sinri_09_(14031293488).jpg"], ["Korea Shrine of Sinri 02 (14031338860).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Shrine_of_Sinri_02_(14031338860).jpg"]], "yeosaul": [["Korea Yeosaul Holy Place 01 (14202917766).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Yeosaul_Holy_Place_01_(14202917766).jpg"], ["Korea Yeosaul Holy Place 03 (14039402178).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Yeosaul_Holy_Place_03_(14039402178).jpg"], ["Korea Yeosaul Holy Place 05 (14222750051).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Yeosaul_Holy_Place_05_(14222750051).jpg"]], "haemi": [["Korea Haemi Martyrdom Holy Ground 01 (14031335149).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Haemi_Martyrdom_Holy_Ground_01_(14031335149).jpg"], ["Korea Pope Francis Haemi Martyrdom Holy Ground 04.jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Pope_Francis_Haemi_Martyrdom_Holy_Ground_04.jpg"], ["Korea Haemi Martyrdom Holy Ground 06 (14194838996).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Haemi_Martyrdom_Holy_Ground_06_(14194838996).jpg"]], "hongju": [["Korea Hongju Sacred Grounds 01 (14225851034).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Hongju_Sacred_Grounds_01_(14225851034).jpg"], ["Korea Hongju Sacred Grounds 02 (14039489957).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Korea_Hongju_Sacred_Grounds_02_(14039489957).jpg"]], "gongseri": [["20190729 Gongseri Roman Catholic Church 001 by Jjw.jpg", "Jjw", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20190729_Gongseri_Roman_Catholic_Church_001_by_Jjw.jpg"], ["공세리 성지 성당 가을.jpg", "Mingooo", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EC%84%B8%EB%A6%AC_%EC%84%B1%EC%A7%80_%EC%84%B1%EB%8B%B9_%EA%B0%80%EC%9D%84.jpg"], ["삼십 이 위 순교자 현양비.jpg", "Mingooo", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%EC%82%BC%EC%8B%AD_%EC%9D%B4_%EC%9C%84_%EC%88%9C%EA%B5%90%EC%9E%90_%ED%98%84%EC%96%91%EB%B9%84.jpg"]]};
 // id, lat, lng, region, tel, mass rows, website
 const S=[
@@ -146,7 +149,7 @@ const S=[
 ["jinsan",36.150,127.344,"geumsan","",[["unknown"]],""]
 ].map(a=>({id:a[0],lat:a[1],lng:a[2],r:a[3],tel:a[4],mass:a[5],web:a[6]}));
 const KONAME={solmoe:"솔뫼성지",hapdeok:"합덕성당",sinri:"신리성지",yeosaul:"여사울성지",haemi:"해미국제성지",hongju:"홍주순교성지",galmaemot:"갈매못순교성지",darakgol:"다락골성지",hwangsae:"황새바위성지",surichigol:"수리치골성지",gongseri:"공세리성당",seonggeosan:"성거산성지",jinsan:"진산성지"};
-const REG={dangjin:["당진시","Dangjin"],yesan:["예산군","Yesan"],seosan:["서산시","Seosan"],hongseong:["홍성군","Hongseong"],boryeong:["보령시","Boryeong"],cheongyang:["청양군","Cheongyang"],gongju:["공주시","Gongju"],asan:["아산시","Asan"],cheonan:["천안시","Cheonan"],geumsan:["금산군","Geumsan"]};
+const REG={dangjin:["당진시","Dangjin","タンジン（唐津）"],yesan:["예산군","Yesan","イェサン（礼山）"],seosan:["서산시","Seosan","ソサン（瑞山）"],hongseong:["홍성군","Hongseong","ホンソン（洪城）"],boryeong:["보령시","Boryeong","ポリョン（保寧）"],cheongyang:["청양군","Cheongyang","チョンヤン（青陽）"],gongju:["공주시","Gongju","コンジュ（公州）"],asan:["아산시","Asan","アサン（牙山）"],cheonan:["천안시","Cheonan","チョナン（天安）"],geumsan:["금산군","Geumsan","クムサン（錦山）"]};
 const COURSES={naepo:["solmoe","hapdeok","sinri"],sea:["haemi","hongju","galmaemot"],near:["jinsan","hwangsae","surichigol"]};
 
 // text per language: shrine = [name, subtitle, description, tags]
@@ -282,9 +285,31 @@ surichigol:["Santuário de Surichigol","Aldeia de fiéis escondidos na montanha"
 gongseri:["Igreja de Gongseri","Uma das igrejas mais bonitas da Coreia","Fundada em 1895, a sua igreja gótica concluída em 1922 ergue-se entre árvores antigas. Um memorial homenageia os mártires da região.",["Igreja histórica","Lugar para fotos"]],
 seonggeosan:["Santuário de Seonggeosan","Aldeia de montanha e túmulos de mártires","No coração destas montanhas existia uma aldeia escondida de fiéis; ainda restam filas de túmulos de mártires. Uma boa caminhada para meditar.",["Aldeia escondida"]],
 jinsan:["Santuário de Jinsan","Terra dos primeiros mártires da Coreia","Terra natal dos beatos Paulo Yun Ji-chung e Tiago Kwon Sang-yeon, martirizados em 1791 como primeiros mártires da Igreja coreana e beatificados em 2014. Um dos santuários mais próximos de Daejeon. A igreja guarda relíquias de três beatos mártires: estes dois e o irmão mais novo de Yun Ji-chung, o beato Francisco Yun Ji-heon.",["Primeiros mártires","Perto"]]
+}},
+ja:{
+ui:{hostcar:"車で · ホストファミリー向け（韓国語アプリ）",gbig:"Googleマップを開く：現在地から公共交通で",maptip:"地図アプリの地名は韓国語で表示されることがあります。Googleマップはスマートフォンの言語に従います。NAVERマップは設定の言語（Language）で日本語に切り替えられます。",nmap:"NAVERマップ",navnote:"NAVERマップ：聖地が表示されたら、ルート検索 → 案内開始をタップしてください。カカオマップ：出発地が空欄のときは「現在地（내 위치）」を選んでください。",title:"テジョン（大田）教区 聖地巡礼ガイド",lead:"ワールドユースデー（WYD）ソウル2027の教区行事の期間に、テジョン教区を訪れる若い巡礼者のためのガイドです。一日コースを選んで、訪れた聖地にスタンプを押してみましょう。",course:"一日巡礼コース",note:"距離はクンドン聖堂からの直線距離（約）です。実際の移動にはもう少し時間がかかります。",all:"テジョン教区の聖地",host:"ホストファミリーのためのメモ",words:"一緒に使う韓国語",pray:"巡礼者の祈り",praynote:"巡礼の途中で一緒に祈れるように書いた短い祈りです。",foot:"聖地の紹介と訪問情報は、公開されている案内資料をもとにまとめました。ミサの時間は変わることがあるので、訪問前に必ず電話で確認してください。",photos:"写真：Wikimedia Commons（Korea.net/KOCIS、Jjw、Mingooo）、CC BY-SA。写真ごとに出典を表示しています。",home:"クンドン聖堂",start:"出発",km:"約{k}km",dist:"クンドン聖堂から",visit:"訪問情報",massL:"ミサ",telL:"電話",web:"ホームページ",infonote:"訪問前に必ず電話で確認してください。",go:"行き方",mapnote:"点の位置はおおよその場所です。ルート検索は今いる場所から始まります。",car:"車で行く",bus:"公共交通で行く",carnote:"出発地が空欄のときは「現在地（내 위치）」を選んでください。",kdir:"カカオマップ",gmap:"Googleマップ",map:"NAVERマップで見る",stamp:"スタンプを押す",stamped:"訪問しました",allr:"すべて",count:"{n}か所中 {v}か所訪問",seal:"巡礼",photoBy:"写真",nophoto:"写真は準備中です"},
+days:{daily:"毎日",mon:"月曜日",tueSat:"火–土",tueSun:"火–日",sun:"主日（日曜日）",monClosed:"月曜日は休み",book:"巡礼ミサは事務所に事前予約",call:"ミサの時間は電話で確認",unknown:"連絡先を確認中"},
+courses:{naepo:["ネポ（内浦）、信仰の苗床","金大建（キム・デゴン）神父の生誕地とネポの聖堂を巡ります。初めて訪れる方に最初におすすめするコースです。"],sea:["殉教の海","ヘミ国際聖地から西海（黄海）のカルメモッまで、殉教者たちの道をたどります。"],near:["近場の半日コース","テジョンから近い聖地です。到着した日や、時間が短いときにおすすめです。"]},
+hostl:["到着した日は近場の半日コースでゆっくり慣れてもらい、二日目にネポのコースをおすすめします。","ミサの時間や団体巡礼の予約方法は聖地ごとに違うので、事前に電話で確認してください。","聖地の中では静かに過ごし、聖堂内での写真撮影は案内に従ってください。","夏の巡礼には水、帽子、傘を用意し、日陰でこまめに休んでください。","食前の祈りや、家で靴を脱ぐ習慣などを、初日に一緒に分かち合ってみてください。"],
+words:["こんにちは","ありがとうございます","おいしいです","主の平和","アーメン","大丈夫ですか？","おやすみなさい"],
+prayer:"主よ、この地でいのちをささげて信仰を守った殉教者たちの道を歩みます。さまざまな国から来たわたしたちを一つの食卓に集め、一つの家族としてください。わたしたちも日々の生活の中で、喜びをもって主をあかしすることができますように。アーメン。",
+s:{
+solmoe:["ソルメ聖地","聖アンデレ金大建（キム・デゴン）神父の生誕地","韓国人最初の司祭、聖アンデレ金大建神父（1821–1846）が生まれた場所です。曽祖父から四代にわたって殉教者を出した信仰の一族が暮らした村で、ソルメは「松林の丘」という意味です。2014年のアジアン・ユース・デーでは、教皇フランシスコがここでアジアの若者たちと出会いました。生家と記念館、広い野外祭壇があります。",["金大建神父","2014年 教皇訪問"]],
+hapdeok:["ハプトク（合徳）聖堂","ネポの信仰の中心となった赤れんがの聖堂","1890年にヤンチョンで始まった小教区がここに移り、二つの塔をもつ現在のれんが造りの聖堂は1929年に建てられました。信仰の苗床だったネポ地方を代表する聖堂で、ソルメやシンリと一緒に巡るのに便利です。",["歴史ある聖堂","ネポ"]],
+sinri:["シンリ（新里）聖地","ダブリュイ司教が暮らした朝鮮教会の拠点","聖アントワーヌ・ダブリュイ司教が暮らし、韓国の殉教者たちの記録を集めた場所で、迫害時代の朝鮮教会の重要な拠点でした。聖トマス・ソン・ジャソンの故郷でもあります。野原の中にたたずむ殉教美術館と聖堂が美しい聖地です。",["ダブリュイ司教","1866年 丙寅迫害"]],
+yeosaul:["ヨサウル聖地","「ネポの使徒」李存昌（イ・ジョンチャン）の故郷","ネポ地方に福音を伝えた神のしもべ、ルドビコ・ゴンザガ李存昌の故郷です。彼の宣教によって、ネポは韓国カトリックの苗床となりました。",["神のしもべ 李存昌","ネポ"]],
+haemi:["ヘミ（海美）国際聖地","名もなき殉教者たちの地、教皇庁が定めた国際聖地","迫害の時代、ヘミ邑城に連行された数多くの信者がここで処刑され、そのほとんどは名前さえ残っていません。殉教者たちが「イエス、マリア」と唱えながら亡くなったことから、村の人々はこの地を「ヨスッコル」と呼んで記憶しました。2014年のアジアン・ユース・デーの閉会ミサが行われ、2020年に教皇庁により国際聖地に定められました。",["国際聖地","2014年 閉会ミサ"]],
+hongju:["ホンジュ（洪州）殉教聖地","ネポの信者たちが連行され殉教した町","ネポ地方で捕らえられた多くの信者がホンジュの役所に連行され、尋問を受けて殉教しました。2014年に列福された殉教者のうち、何人もの方がここで殉教しました。",["福者","役所跡"]],
+galmaemot:["カルメモッ殉教聖地","海辺で殉教した五人の聖人","1866年の聖金曜日、ダブリュイ司教、ユアン神父、オメートル神父と、ルカ黄錫斗（ファン・ソクトゥ）、ヨセフ張周基（チャン・ジュギ）が、この海辺の砂浜で殉教しました。五人は全員、1984年に列聖されました。西海を望む聖地です。",["五人の聖人","西海"]],
+darakgol:["タラッコル聖地","トマス崔良業（チェ・ヤンオプ）神父の故郷と殉教者の墓","韓国で二人目の司祭で、「汗の殉教者」と呼ばれる尊者トマス崔良業神父の故郷です。山すそには殉教者たちの墓が列をなして残っており、静かに祈るのにふさわしい場所です。",["崔良業神父","殉教者の墓"]],
+hwangsae:["コンジュ（公州）ファンセバウィ聖地","忠清道の監営（地方官庁）の殉教地","忠清道の監営が置かれていたコンジュで多くの信者が尋問を受け、クムガン（錦江）のほとりのこの丘で処刑されました。テジョンから近く、半日の巡礼にもおすすめです。",["監営","近い聖地"]],
+surichigol:["スリチゴル聖地","山の中の信者の村と聖母聖心会","迫害を避けて山の中に隠れて暮らした信者たちの村です。フェレオル司教がここで聖母聖心会を設立したと伝えられています。森の小道を歩きながらロザリオの祈りをささげるのにふさわしい場所です。",["信者の村","聖母"]],
+gongseri:["コンセリ（貢税里）聖堂","韓国で最も美しい聖堂の一つ","1895年に設立された小教区で、1922年に完成したゴシック様式の聖堂と古い木々が調和した美しい場所です。この地域出身の殉教者たちを記念する場所もあります。",["歴史ある聖堂","撮影スポット"]],
+seonggeosan:["ソンゴサン（聖居山）聖地","山の上の信者の村と殉教者の墓","迫害の時代、山奥に信者の村があった場所で、殉教者たちの墓が列をなして残っています。山道を歩きながら黙想するのにふさわしい場所です。",["信者の村","山道"]],
+jinsan:["チンサン（珍山）聖地","韓国教会最初の殉教者の故郷","1791年の辛亥迫害で殉教した福者パウロ尹持忠（ユン・ジチュン）とヤコブ権尚然（クォン・サンヨン）の故郷です。韓国教会最初の殉教者として、2014年に列福されました。テジョンから最も近い聖地の一つです。聖堂には、この二人と、尹持忠の弟である福者フランシスコ尹持憲（ユン・ジホン）の三人の聖遺物が安置されています。",["最初の殉教者","近い聖地"]]
 }}
 };
-const KW=[["안녕하세요","annyeong-haseyo"],["감사합니다","gamsa-hamnida"],["맛있어요","masisseoyo"],["평화를 빕니다","pyeonghwa-reul bimnida"],["아멘","amen"],["괜찮아요?","gwaenchanayo?"],["잘 자요","jal jayo"]];
+const KW=[["안녕하세요","annyeong-haseyo","アンニョンハセヨ"],["감사합니다","gamsa-hamnida","カムサハムニダ"],["맛있어요","masisseoyo","マシッソヨ"],["평화를 빕니다","pyeonghwa-reul bimnida","ピョンファルル ビムニダ"],["아멘","amen","アメン"],["괜찮아요?","gwaenchanayo?","クェンチャナヨ？"],["잘 자요","jal jayo","チャル ジャヨ"]];
 
 let lang="ko",course="naepo",sel="solmoe",reg="all",photo=0,visited={};
 try{visited=JSON.parse(localStorage.getItem("djvisit")||"{}")}catch(e){}
@@ -295,7 +320,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const km=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dg=r(b.lng-a.lng);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dg/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)))};
 const get=id=>S.find(s=>s.id===id);
 const img=(f,w)=>f.startsWith("img/")?f:"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+w;
-const regName=r=>REG[r][lang==="ko"?0:1];
+const regName=r=>REG[r][lang==="ko"?0:lang==="ja"?2:1];
 window.__noimg=el=>{const f=el.closest(".main,.cov,.thumbs button");if(f&&!f.querySelector(".nophoto")){el.remove();f.insertAdjacentHTML("beforeend",`<div class="nophoto">${esc(TX[lang].ui.nophoto)}</div>`)}};
 function render(){
 const T=TX[lang],t=T.ui;document.documentElement.lang=lang;document.title=t.title;
@@ -306,7 +331,7 @@ $("cdesc").textContent=T.courses[course][1];
 $("line").innerHTML=`<div class="stop home"><span class="dot">✝</span><b>${esc(t.home)}</b><small>${esc(t.start)}</small></div>`+COURSES[course].map((id,i)=>{const s=get(id);return `<button class="stop" data-s="${id}"><span class="dot">${i+1}</span><b>${esc(T.s[id][0])}</b><small>${esc(regName(s.r))} · ${t.km.replace("{k}",km(HOME,s))}</small></button>`}).join("");
 const s=get(sel),L=T.s[sel],q=encodeURIComponent(KONAME[sel]),ph=PH[sel]||[];if(photo>=ph.length)photo=0;
 const X=v=>20+(v-126.4)/(127.45-126.4)*360,Y=v=>20+(36.98-v)/(36.98-36.08)*260,south=s.lat<HOME.lat;
-const mini=`<svg class="mini" viewBox="0 0 400 300" role="img" aria-label="${esc(L[0])}">${S.map(o=>`<circle cx="${X(o.lng)}" cy="${Y(o.lat)}" r="4" fill="var(--mut)" opacity=".45"/>`).join("")}<line x1="${X(HOME.lng)}" y1="${Y(HOME.lat)}" x2="${X(s.lng)}" y2="${Y(s.lat)}" stroke="var(--gold)" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/><circle cx="${X(HOME.lng)}" cy="${Y(HOME.lat)}" r="8" fill="var(--gold)"/><text x="${X(HOME.lng)-12}" y="${Y(HOME.lat)+(south?-12:24)}" text-anchor="end">${esc(t.home)}</text><circle cx="${X(s.lng)}" cy="${Y(s.lat)}" r="10" fill="var(--red)"/><text x="${X(s.lng)}" y="${Y(s.lat)+(south?28:-16)}" text-anchor="middle" font-weight="700">${esc(L[0])}</text></svg>`;
+const mini=`<svg class="mini" viewBox="0 0 400 300" role="img" aria-label="${esc(L[0])}">${S.map(o=>`<circle cx="${X(o.lng)}" cy="${Y(o.lat)}" r="4" fill="var(--mut)" opacity=".45"/>`).join("")}<line x1="${X(HOME.lng)}" y1="${Y(HOME.lat)}" x2="${X(s.lng)}" y2="${Y(s.lat)}" stroke="var(--gold)" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/><circle cx="${X(HOME.lng)}" cy="${Y(HOME.lat)}" r="8" fill="var(--gold)"/><text x="${X(HOME.lng)-12}" y="${Y(HOME.lat)+(south?-12:24)}" text-anchor="end">${esc(t.home)}</text><circle cx="${X(s.lng)}" cy="${Y(s.lat)}" r="10" fill="var(--red)"/><text x="${X(s.lng)}" y="${Y(s.lat)+(south?28:-16)}" text-anchor="middle" font-weight="700">${esc(L[0].replace(/（.*?）/,""))}</text></svg>`;
 const p=ph[photo];
 const gal=ph.length?`<div class="gal"><div class="main"><img src="${img(p[0],960)}" alt="${esc(L[0])}" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('tall')" onerror="__noimg(this)"></div>${ph.length>1?`<div class="thumbs">${ph.map((x,i)=>`<button data-p="${i}" aria-pressed="${i===photo}" aria-label="${i+1}"><img src="${img(x[0],330)}" alt="" loading="lazy" onerror="__noimg(this)"></button>`).join("")}</div>`:""}${p[1]?`<div class="credit">${esc(t.photoBy)}: <a href="${p[3]}">${esc(p[1])}, ${esc(p[2])}, Wikimedia Commons</a></div>`:""}</div>`:`<div class="gal"><div class="main"><div class="nophoto">${esc(t.nophoto)}</div></div></div>`;
 const mass=`<ul class="mass">${s.mass.map(m=>`<li><span>${esc(T.days[m[0]])}</span>${m[1]?`<b>${m[1]}</b>`:""}</li>`).join("")}</ul>`;
@@ -329,7 +354,7 @@ const list=S.filter(s=>reg==="all"||s.r===reg).sort((a,b)=>km(HOME,a)-km(HOME,b)
 $("grid").innerHTML=list.map(s=>{const c=(PH[s.id]||[])[0];return `<button class="card" data-s="${s.id}"><div class="cov">${c?`<img src="${img(c[0],500)}" alt="" loading="lazy" onerror="__noimg(this)">`:`<div class="nophoto">${esc(t.nophoto)}</div>`}</div>${visited[s.id]?`<span class="seal">${esc(t.seal)}</span>`:""}<div class="cb"><span class="reg">${esc(regName(s.r))} · ${t.km.replace("{k}",km(HOME,s))}</span><h3>${esc(T.s[s.id][0])}</h3><p>${esc(T.s[s.id][1])}</p></div></button>`}).join("");
 $("count").textContent=t.count.replace("{n}",S.length).replace("{v}",S.filter(s=>visited[s.id]).length);
 $("hostlist").innerHTML=T.hostl.map(x=>`<li>${esc(x)}</li>`).join("");
-$("words").innerHTML=KW.map((w,i)=>`<tr><td>${w[0]}</td><td>${w[1]}</td>${lang==="ko"?"":`<td>${esc(T.words[i])}</td>`}</tr>`).join("");
+$("words").innerHTML=KW.map((w,i)=>`<tr><td>${w[0]}</td><td>${w[lang==="ja"?2:1]}</td>${lang==="ko"?"":`<td>${esc(T.words[i])}</td>`}</tr>`).join("");
 $("prayer").textContent=T.prayer;
 }
 document.addEventListener("click",e=>{
